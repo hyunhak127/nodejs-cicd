@@ -1,0 +1,13 @@
+name: Node.js CI/CD
+on: [push]
+jobs:
+  build:
+    runs-on: self-hosted
+    steps:
+      - uses: actions/checkout@v3
+      - name: Use Node.js
+        uses: actions/setup-node@v3
+        with:
+          node-version: '18.x'
+      - run: npm install
+      - run: pm2 restart github-deploy || pm2 start app.js --name "github-deploy" --watch
